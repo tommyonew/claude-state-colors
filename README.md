@@ -38,3 +38,7 @@ claude plugin test .
 ```
 
 Written for Claude Code 2.1.358.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
