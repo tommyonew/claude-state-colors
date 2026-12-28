@@ -25,14 +25,14 @@ test('green while a turn runs, with or without an agent', async ($, on) => {
   await ui.unmount()
 })
 
-test('blue while only an agent runs, and red once it has finished', async ($, on) => {
+test('green while only an agent runs, and red once it has finished', async ($, on) => {
   on('session.state', (_, e) => ({ status: e.status }))
   // No turn runs, so what keeps the session busy is a background agent.
   await $.session.state({ status: 'busy' })
 
   const ui = await $.ui.mount(BAND)
   expect((await ui.find({ type: 'Text' }))?.text).toContain('Waiting for an agent')
-  expect((await ui.find({ type: 'Box' }))?.props.backgroundColor).toBe('#BFD9F5')
+  expect((await ui.find({ type: 'Box' }))?.props.backgroundColor).toBe('#BFE8C5')
 
   await $.session.state({ status: 'idle' })
   expect((await ui.find({ type: 'Text' }))?.text).toContain('Stopped')

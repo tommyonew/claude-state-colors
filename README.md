@@ -5,7 +5,7 @@ A plugin for Claude Code that shows what Claude is doing as a colored bar above 
 | Color | Text | When |
 | --- | --- | --- |
 | Pastel green | Working | Claude is answering |
-| Pastel blue | Waiting for an agent | Claude has ended its turn, and a background agent still runs |
+| Pastel green | Waiting for an agent | Claude has ended its turn, and a background agent still runs |
 | Pastel yellow | Waiting for you | A question or a permission prompt is open |
 | Pastel red | Stopped | Claude has finished, and no background agent runs |
 

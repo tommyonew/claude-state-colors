@@ -6,7 +6,8 @@ const session = atom({ plugin: 'state-colors', key: 'session' } as const, 'idle'
 // Dark words on a pastel ground, so the bar reads the same in a light and a dark terminal.
 const LOOKS = {
   working: { label: 'Working', ground: '#BFE8C5', words: '#1E4427' },
-  agent: { label: 'Waiting for an agent', ground: '#BFD9F5', words: '#12365C' },
+  // The same green: the work goes on, only not in Claude's own turn.
+  agent: { label: 'Waiting for an agent', ground: '#BFE8C5', words: '#1E4427' },
   waiting: { label: 'Waiting for you', ground: '#FBEAA0', words: '#4F4005' },
   stopped: { label: 'Stopped', ground: '#F6C1C1', words: '#5A1C1C' },
 }
