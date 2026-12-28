@@ -1,6 +1,6 @@
 # state-colors
 
-A plugin for Claude Code that shows what Claude is doing as a colored bar above the prompt. With several sessions open, you can see at a glance which one needs you.
+A plugin for Claude Code that shows what Claude is doing as a colored bar right under the prompt. With several sessions open, you can see at a glance which one needs you.
 
 | Color | Text | When |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ A plugin for Claude Code that shows what Claude is doing as a colored bar above 
 | Pastel yellow | Waiting for you | A question or a permission prompt is open |
 | Pastel red | Stopped | Claude has finished, and no agent or shell runs |
 
-The bar is drawn by Claude Code itself, so it doesn't depend on the terminal app. It shows in terminal sessions only.
+The bar is drawn by Claude Code itself, so it doesn't depend on the terminal app. It shows in terminal sessions only. A status line of your own and rows of other plugins stay below it, and a question or a permission prompt gets a yellow bar of its own on top.
 
 ## Install
 

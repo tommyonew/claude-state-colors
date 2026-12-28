@@ -34,8 +34,10 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.surface !== 'terminal' || e.props.hasSurvey) {
+  on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
+    const rows = e.props.text === null ? 0 : e.props.text.split('\n').length
+
+    if (e.props.maxRows <= rows) {
       return next(e)
     }
 
@@ -47,14 +49,18 @@ export const register: Register = on => {
       : (await read($, hasShell)) ? 'shell' : 'stopped'
     const { label, ground, words } = LOOKS[state]
 
+    // The bar is right under the prompt. The person's own status line and other plugins' rows go below it.
     return (
-      <Box width={e.props.bodyColumns} backgroundColor={ground}>
-        <Text color={words} bold> {label}</Text>
+      <Box flexDirection="column">
+        <Box key="state" width={e.props.columns} backgroundColor={ground}>
+          <Text color={words} bold> {label}</Text>
+        </Box>
+        {await next(e)}
       </Box>
     )
   })
 
-  // A question or a permission prompt can cover the bar, so they get one of their own.
+  // A question or a permission prompt takes the place of the prompt and what is under it, so they get a bar of their own.
   on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
     if (e.surface !== 'terminal') {
       return next(e)
