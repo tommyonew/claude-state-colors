@@ -1,0 +1,66 @@
+import { atom, read, update } from 'claude-code'
+import type { Register } from 'claude-code'
+
+const isWaiting = atom({ plugin: 'state-colors', key: 'isWaiting' } as const, false)
+
+// Dark words on a pastel ground, so the bar reads the same in a light and a dark terminal.
+const LOOKS = {
+  working: { label: 'Working', ground: '#BFE8C5', words: '#1E4427' },
+  waiting: { label: 'Waiting for you', ground: '#FBEAA0', words: '#4F4005' },
+  stopped: { label: 'Stopped', ground: '#F6C1C1', words: '#5A1C1C' },
+}
+
+export const register: Register = on => {
+  on('session.state', async ($, e, next) => {
+    await update($, isWaiting, () => e.status === 'waiting')
+
+    return next(e)
+  })
+
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== 'terminal' || e.props.hasSurvey) {
+      return next(e)
+    }
+
+    const { Box, Text } = $.ui.resolve(e)
+    // Not the session's `busy`: that also counts background agents, which would keep the bar
+    // green after Claude has stopped and the person can type.
+    const state = (await read($, isWaiting)) ? 'waiting' : e.props.isWorking ? 'working' : 'stopped'
+    const { label, ground, words } = LOOKS[state]
+
+    return (
+      <Box width={e.props.bodyColumns} backgroundColor={ground}>
+        <Text color={words} bold> {label}</Text>
+      </Box>
+    )
+  })
+
+  // A question or a permission prompt can cover the bar, so they get one of their own.
+  on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
+    if (e.surface !== 'terminal') {
+      return next(e)
+    }
+
+    const { Box, Text } = $.ui.resolve(e)
+    const { label, ground, words } = LOOKS.waiting
+
+    return (
+      <Box flexDirection="column">
+        <Box backgroundColor={ground}><Text color={words} bold> {label}</Text></Box>
+        {await next(e)}
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'Ask' }, async ($, e, next) => {
+    const { Box, Text } = $.ui.resolve(e)
+    const { label, ground, words } = LOOKS.waiting
+
+    return (
+      <Box flexDirection="column">
+        <Box backgroundColor={ground}><Text color={words} bold> {label}</Text></Box>
+        {await next(e)}
+      </Box>
+    )
+  })
+}

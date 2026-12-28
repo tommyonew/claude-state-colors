@@ -1,0 +1,5 @@
+{
+  "name": "tommyonew",
+  "owner": { "name": "tommyonew" },
+  "plugins": [{ "name": "state-colors", "source": "./" }]
+}
