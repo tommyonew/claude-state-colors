@@ -1,18 +1,19 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-const isWaiting = atom({ plugin: 'state-colors', key: 'isWaiting' } as const, false)
+const session = atom({ plugin: 'state-colors', key: 'session' } as const, 'idle')
 
 // Dark words on a pastel ground, so the bar reads the same in a light and a dark terminal.
 const LOOKS = {
   working: { label: 'Working', ground: '#BFE8C5', words: '#1E4427' },
+  agent: { label: 'Waiting for an agent', ground: '#BFD9F5', words: '#12365C' },
   waiting: { label: 'Waiting for you', ground: '#FBEAA0', words: '#4F4005' },
   stopped: { label: 'Stopped', ground: '#F6C1C1', words: '#5A1C1C' },
 }
 
 export const register: Register = on => {
   on('session.state', async ($, e, next) => {
-    await update($, isWaiting, () => e.status === 'waiting')
+    await update($, session, () => e.status)
 
     return next(e)
   })
@@ -23,9 +24,10 @@ export const register: Register = on => {
     }
 
     const { Box, Text } = $.ui.resolve(e)
-    // Not the session's `busy`: that also counts background agents, which would keep the bar
-    // green after Claude has stopped and the person can type.
-    const state = (await read($, isWaiting)) ? 'waiting' : e.props.isWorking ? 'working' : 'stopped'
+    const status = await read($, session)
+    // The session is also `busy` while a background agent runs. Without a turn, that is all it can be:
+    // Claude has stopped, the person can type, and Claude goes on when the agent has finished.
+    const state = status === 'waiting' ? 'waiting' : e.props.isWorking ? 'working' : status === 'busy' ? 'agent' : 'stopped'
     const { label, ground, words } = LOOKS[state]
 
     return (

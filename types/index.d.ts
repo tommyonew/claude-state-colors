@@ -1,5 +1,5 @@
 declare module 'claude-code' {
   interface PluginState {
-    'state-colors': { isWaiting: boolean }
+    'state-colors': { session: 'busy' | 'waiting' | 'idle' }
   }
 }

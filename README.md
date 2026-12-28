@@ -5,8 +5,9 @@ A plugin for Claude Code that shows what Claude is doing as a colored bar above 
 | Color | Text | When |
 | --- | --- | --- |
 | Pastel green | Working | Claude is answering |
+| Pastel blue | Waiting for an agent | Claude has ended its turn, and a background agent still runs |
 | Pastel yellow | Waiting for you | A question or a permission prompt is open |
-| Pastel red | Stopped | Claude has finished, even if a background agent still runs |
+| Pastel red | Stopped | Claude has finished, and no background agent runs |
 
 The bar is drawn by Claude Code itself, so it doesn't depend on the terminal app. It shows in terminal sessions only.
 
@@ -28,7 +29,7 @@ claude plugin install state-colors --marketplace tommyonew/claude-state-colors
 
 ## Change the colors
 
-They are the three entries of `LOOKS` at the top of `hooks/register.tsx`: `ground` is the bar and `words` is the text on it.
+They are the four entries of `LOOKS` at the top of `hooks/register.tsx`: `ground` is the bar and `words` is the text on it.
 
 ## Check a change
 
