@@ -1,7 +1,7 @@
 {
   "name": "state-colors",
-  "version": "0.2.1",
-  "description": "A colored bar above the prompt: pastel green while Claude works or waits for an agent, yellow while it waits for you, red when it has stopped",
+  "version": "0.3.0",
+  "description": "A colored bar above the prompt: pastel green while Claude works or waits for an agent, blue while only a shell runs, yellow while it waits for you, red when it has stopped",
   "author": {
     "name": "tommyonew"
   },
